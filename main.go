@@ -29,6 +29,9 @@ func main() {
 		subRouter.Route("/notes", func(r chi.Router) {
 			routes.CreateNote(r)
 		})
+		subRouter.Route("/predictions", func(r chi.Router) {
+			routes.CreatePrediction(r)
+		})
 	})
 
 	log.Println("Server starting on localhost:5000")

@@ -32,6 +32,8 @@ type Predictions struct {
 	CandleIndexStart       int             `json:"candle_index_start"`
 	CandleIndexEnd         int             `json:"candle_index_end"`
 	PredictionResult       Prediction      `json:"prediction_result"`
+	CreatedAt              time.Time       `json:"created_at"`
+	UpdatedAt              time.Time       `json:"updated_at"`
 }
 
 type Notes struct {
@@ -40,4 +42,6 @@ type Notes struct {
 	EmbeddedNote     pgvector.Vector `json:"embedded_note"`
 	CandleIndexStart int             `json:"candle_index_start"`
 	CandleIndexEnd   int             `json:"candle_index_end"`
+	CreatedAt        time.Time       `json:"created_at"`
+	UpdatedAt        time.Time       `json:"updated_at"`
 }
