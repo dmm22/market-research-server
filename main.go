@@ -1,7 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"github.com/dmm22/market-research-server/data"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	data.InitDB()
 }

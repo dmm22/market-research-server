@@ -24,3 +24,5 @@ Thumbs.db
 # Dependencies (if using vendoring)
 vendor/
 .env
+
+planning.txt
