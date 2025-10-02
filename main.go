@@ -1,9 +1,8 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"net/http"
-	"os"
 
 	"github.com/dmm22/market-research-server/data"
 	"github.com/dmm22/market-research-server/routes"
@@ -27,13 +26,11 @@ func main() {
 			routes.GetAllCandles(r)
 			routes.GetCandleRange(r)
 		})
+		subRouter.Route("/notes", func(r chi.Router) {
+			routes.CreateNote(r)
+		})
 	})
 
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "5000"
-	}
-
-	fmt.Println("Server starting on localhost:" + port)
-	http.ListenAndServe(":"+port, router)
+	log.Println("Server starting on localhost:5000")
+	log.Fatal(http.ListenAndServe(":5000", router))
 }

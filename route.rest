@@ -5,3 +5,13 @@ Content-Type: application/json
 ### Get all candles
 GET http://localhost:5000/api/candles
 Content-Type: application/json
+
+### Create note
+POST http://localhost:5000/api/notes
+Content-Type: application/json
+
+{
+  "plaintext_note": "This is a test note about market analysis",
+  "candle_index_start": 0,
+  "candle_index_end": 10
+}
