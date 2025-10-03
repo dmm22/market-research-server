@@ -1,5 +1,5 @@
 ### Get candles between indexes
-GET http://localhost:5000/api/candles?start=1&end=5
+GET http://localhost:5000/api/candles/range?start=1&end=5
 Content-Type: application/json
 
 ### Get all candles

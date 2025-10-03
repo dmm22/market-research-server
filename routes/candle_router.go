@@ -14,7 +14,7 @@ func GetAllCandles(r chi.Router) {
 }
 
 func GetCandleRange(r chi.Router) {
-	r.Get("/{start}/{end}", GetCandlesBetweenIndexesHandler)
+	r.Get("/range", GetCandlesBetweenIndexesHandler)
 }
 
 func GetAllCandlesHandler(w http.ResponseWriter, r *http.Request) {
@@ -29,8 +29,14 @@ func GetAllCandlesHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetCandlesBetweenIndexesHandler(w http.ResponseWriter, r *http.Request) {
-	startStr := chi.URLParam(r, "start")
-	endStr := chi.URLParam(r, "end")
+	startStr := r.URL.Query().Get("start")
+	endStr := r.URL.Query().Get("end")
+
+	if startStr == "" || endStr == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Missing start or end parameter"))
+		return
+	}
 
 	start, err := strconv.Atoi(startStr)
 	if err != nil {
