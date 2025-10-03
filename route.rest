@@ -29,3 +29,6 @@ Content-Type: application/json
 }
 ### Query predictions
 GET http://localhost:5000/api/predictions?query=Strong%20bullish%20momentum%20with%20high%20volume%20and%20breaking%20resistance%20levels
+
+### Query notes
+GET http://localhost:5000/api/notes?query=market%20analysis%20and%20trend%20patterns

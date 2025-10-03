@@ -28,6 +28,7 @@ func main() {
 		})
 		subRouter.Route("/notes", func(r chi.Router) {
 			routes.CreateNote(r)
+			routes.QueryNotes(r)
 		})
 		subRouter.Route("/predictions", func(r chi.Router) {
 			routes.CreatePrediction(r)
