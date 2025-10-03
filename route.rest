@@ -27,3 +27,5 @@ Content-Type: application/json
   "candle_index_end": 10,
   "prediction_result": "up"
 }
+### Query predictions
+GET http://localhost:5000/api/predictions?query=Strong%20bullish%20momentum%20with%20high%20volume%20and%20breaking%20resistance%20levels

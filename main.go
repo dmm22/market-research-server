@@ -31,6 +31,7 @@ func main() {
 		})
 		subRouter.Route("/predictions", func(r chi.Router) {
 			routes.CreatePrediction(r)
+			routes.QueryPredictions(r)
 		})
 	})
 

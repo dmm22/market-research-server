@@ -14,6 +14,10 @@ func CreatePrediction(r chi.Router) {
 	r.Post("/", CreatePredictionHandler)
 }
 
+func QueryPredictions(r chi.Router) {
+	r.Get("/", QueryPredictionsHandler)
+}
+
 func CreatePredictionHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Creating prediction")
 	var prediction data.Predictions
@@ -33,4 +37,30 @@ func CreatePredictionHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(prediction)
+}
+
+func QueryPredictionsHandler(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query().Get("query")
+	if query == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Missing query parameter"))
+		return
+	}
+
+	embedding, err := services.CreateEmbedding(query)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Error creating embedding: " + err.Error()))
+		return
+	}
+
+	predictions, err := services.QueryPredictions(embedding, 10)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Error querying predictions: " + err.Error()))
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(predictions)
 }

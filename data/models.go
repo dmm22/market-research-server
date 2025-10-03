@@ -18,7 +18,7 @@ type Candles struct {
 	Timestamp string    `json:"timestamp"`
 	Open      float64   `json:"open"`
 	High      float64   `json:"high"`
-	Low       float64   `json:"Low"`
+	Low       float64   `json:"low"`
 	Close     float64   `json:"close"`
 	Volume    int64     `json:"volume"`
 	CreatedAt time.Time `json:"created_at"`
@@ -28,7 +28,7 @@ type Predictions struct {
 	Prediction             Prediction      `json:"prediction"`
 	ID                     uint            `gorm:"primaryKey;column:id" json:"id"`
 	PlaintextJustification string          `json:"plaintext_justification"`
-	EmbeddedJustification  pgvector.Vector `json:"embedded_justification"`
+	EmbeddedJustification  pgvector.Vector `gorm:"type:vector(3072);column:embedded_justification" json:"-"`
 	CandleIndexStart       int             `json:"candle_index_start"`
 	CandleIndexEnd         int             `json:"candle_index_end"`
 	PredictionResult       Prediction      `json:"prediction_result"`
@@ -39,7 +39,7 @@ type Predictions struct {
 type Notes struct {
 	ID               uint            `gorm:"primaryKey;column:id" json:"id"`
 	PlaintextNote    string          `json:"plaintext_note"`
-	EmbeddedNote     pgvector.Vector `json:"embedded_note"`
+	EmbeddedNote     pgvector.Vector `gorm:"type:vector(3072);column:embedded_note" json:"-"`
 	CandleIndexStart int             `json:"candle_index_start"`
 	CandleIndexEnd   int             `json:"candle_index_end"`
 	CreatedAt        time.Time       `json:"created_at"`
