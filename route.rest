@@ -22,7 +22,7 @@ Content-Type: application/json
 
 {
   "prediction": "up",
-  "plaintext_justification": "Strong bullish momentum with high volume and breaking resistance levels",
+  "justification": "Strong bullish momentum with high volume and breaking resistance levels",
   "candle_index_start": 0,
   "candle_index_end": 10,
   "prediction_result": "up",
