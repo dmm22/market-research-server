@@ -32,6 +32,7 @@ type Predictions struct {
 	CandleIndexStart       int             `json:"candle_index_start"`
 	CandleIndexEnd         int             `json:"candle_index_end"`
 	PredictionResult       Prediction      `json:"prediction_result"`
+	Confidence             float64         `gorm:"check:confidence >= 0 AND confidence <= 10" json:"confidence"`
 	CreatedAt              time.Time       `json:"created_at"`
 	UpdatedAt              time.Time       `json:"updated_at"`
 }
