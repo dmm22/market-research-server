@@ -8,7 +8,7 @@ import (
 )
 
 func CreatePrediction(prediction data.Predictions) error {
-	embeddedJustification, err := CreateEmbedding(prediction.PlaintextJustification)
+	embeddedJustification, err := CreateEmbedding(prediction.Justification)
 	if err != nil {
 		return fmt.Errorf("error creating embedding: %w", err)
 	}

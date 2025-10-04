@@ -25,21 +25,21 @@ type Candles struct {
 }
 
 type Predictions struct {
-	Prediction             Prediction      `json:"prediction"`
-	ID                     uint            `gorm:"primaryKey;column:id" json:"id"`
-	PlaintextJustification string          `json:"plaintext_justification"`
-	EmbeddedJustification  pgvector.Vector `gorm:"type:vector(3072);column:embedded_justification" json:"-"`
-	CandleIndexStart       int             `json:"candle_index_start"`
-	CandleIndexEnd         int             `json:"candle_index_end"`
-	PredictionResult       Prediction      `json:"prediction_result"`
-	Confidence             float64         `gorm:"check:confidence >= 0 AND confidence <= 10" json:"confidence"`
-	CreatedAt              time.Time       `json:"created_at"`
-	UpdatedAt              time.Time       `json:"updated_at"`
+	Prediction            Prediction      `json:"prediction"`
+	ID                    uint            `gorm:"primaryKey;column:id" json:"id"`
+	Justification         string          `json:"justification"`
+	EmbeddedJustification pgvector.Vector `gorm:"type:vector(3072);column:embedded_justification" json:"-"`
+	CandleIndexStart      int             `json:"candle_index_start"`
+	CandleIndexEnd        int             `json:"candle_index_end"`
+	PredictionResult      Prediction      `json:"prediction_result"`
+	Confidence            float64         `gorm:"check:confidence >= 0 AND confidence <= 10" json:"confidence"`
+	CreatedAt             time.Time       `json:"created_at"`
+	UpdatedAt             time.Time       `json:"updated_at"`
 }
 
 type Notes struct {
 	ID               uint            `gorm:"primaryKey;column:id" json:"id"`
-	PlaintextNote    string          `json:"plaintext_note"`
+	Note             string          `json:"note"`
 	EmbeddedNote     pgvector.Vector `gorm:"type:vector(3072);column:embedded_note" json:"-"`
 	CandleIndexStart int             `json:"candle_index_start"`
 	CandleIndexEnd   int             `json:"candle_index_end"`

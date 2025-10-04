@@ -8,7 +8,7 @@ import (
 )
 
 func CreateNote(note data.Notes) error {
-	embeddedNote, err := CreateEmbedding(note.PlaintextNote)
+	embeddedNote, err := CreateEmbedding(note.Note)
 	if err != nil {
 		return fmt.Errorf("error creating embedding: %w", err)
 	}
@@ -26,7 +26,7 @@ func CreateNote(note data.Notes) error {
 func QueryNotes(openaiEmbedding pgvector.Vector, limit int) (results []data.Notes, err error) {
 	query := `
 		SELECT id,
-		       plaintext_note,
+		       note,
 		       candle_index_start,
 		       candle_index_end,
 		       created_at,

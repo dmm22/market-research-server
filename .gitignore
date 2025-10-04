@@ -26,3 +26,5 @@ vendor/
 .env
 
 planning.txt
+
+tmp

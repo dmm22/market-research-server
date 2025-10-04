@@ -11,9 +11,9 @@ POST http://localhost:5000/api/notes
 Content-Type: application/json
 
 {
-  "plaintext_note": "This is a test note about market analysis",
+  "note": "This is a test note about market analysis",
   "candle_index_start": 0,
-  "candle_index_end": 10
+  "candle_index_end": 21
 }
 
 ### Create prediction
@@ -25,7 +25,8 @@ Content-Type: application/json
   "plaintext_justification": "Strong bullish momentum with high volume and breaking resistance levels",
   "candle_index_start": 0,
   "candle_index_end": 10,
-  "prediction_result": "up"
+  "prediction_result": "up",
+  "confidence": 10
 }
 ### Query predictions
 GET http://localhost:5000/api/predictions?query=Strong%20bullish%20momentum%20with%20high%20volume%20and%20breaking%20resistance%20levels
