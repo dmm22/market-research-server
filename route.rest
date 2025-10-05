@@ -33,3 +33,33 @@ GET http://localhost:5000/api/predictions?query=Strong%20bullish%20momentum%20wi
 
 ### Query notes
 GET http://localhost:5000/api/notes?query=market%20analysis%20and%20trend%20patterns
+
+### Process iteration
+POST http://localhost:5000/api/iteration
+Content-Type: application/json
+
+{
+  "notepad": "Market showing strong bullish momentum with increasing volume. Resistance levels being tested at key psychological levels.",
+  "candles": [
+    {
+      "id": 1,
+      "timestamp": "2024-01-01T00:00:00Z",
+      "open": 100.0,
+      "high": 105.0,
+      "low": 99.0,
+      "close": 104.0,
+      "volume": 1000,
+      "created_at": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-01-01T01:00:00Z",
+      "open": 104.0,
+      "high": 108.0,
+      "low": 103.0,
+      "close": 107.0,
+      "volume": 1200,
+      "created_at": "2024-01-01T01:00:00Z"
+    }
+  ]
+}

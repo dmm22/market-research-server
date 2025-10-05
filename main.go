@@ -25,6 +25,9 @@ func main() {
 			routes.GetAllCandles(r)
 			routes.GetCandleRange(r)
 		})
+		subRouter.Route("/iteration", func(r chi.Router) {
+			routes.ProcessIteration(r)
+		})
 		subRouter.Route("/notes", func(r chi.Router) {
 			routes.CreateNote(r)
 			routes.QueryNotes(r)

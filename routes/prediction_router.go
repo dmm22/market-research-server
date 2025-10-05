@@ -10,6 +10,11 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
+type MakePredictionRequest struct {
+	Notepad string         `json:"notepad"`
+	Candles []data.Candles `json:"candles"`
+}
+
 func CreatePrediction(r chi.Router) {
 	r.Post("/", CreatePredictionHandler)
 }
