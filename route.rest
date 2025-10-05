@@ -1,5 +1,5 @@
 ### Get candles between indexes
-GET http://localhost:5000/api/candles/range?start=1&end=5
+GET http://localhost:5000/api/candles/range?start=1&end=30
 Content-Type: application/json
 
 ### Get all candles
@@ -62,4 +62,236 @@ Content-Type: application/json
       "created_at": "2024-01-01T01:00:00Z"
     }
   ]
+}
+
+### Make prediction
+POST http://localhost:5000/api/prediction
+Content-Type: application/json
+
+{
+  "notepad": "Market showing strong bullish momentum with increasing volume. Resistance levels being tested at key psychological levels.",
+  "start_index": 1,
+  "end_index": 22,
+  "candles": [
+  {
+    "id": 1,
+    "timestamp": "2025-07-21 09:30:00",
+    "open": 212.05,
+    "high": 212.94,
+    "low": 211.64,
+    "close": 212.91,
+    "volume": 4701277,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 2,
+    "timestamp": "2025-07-21 09:35:00",
+    "open": 212.88,
+    "high": 214.05,
+    "low": 212.78,
+    "close": 213.85,
+    "volume": 2371623,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 3,
+    "timestamp": "2025-07-21 09:40:00",
+    "open": 213.86,
+    "high": 214.87,
+    "low": 213.72,
+    "close": 214.66,
+    "volume": 2337513,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 4,
+    "timestamp": "2025-07-21 09:45:00",
+    "open": 214.68,
+    "high": 215.78,
+    "low": 214.3,
+    "close": 214.53,
+    "volume": 2901104,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 5,
+    "timestamp": "2025-07-21 09:50:00",
+    "open": 214.53,
+    "high": 215.22,
+    "low": 214.39,
+    "close": 214.75,
+    "volume": 1328493,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 6,
+    "timestamp": "2025-07-21 09:55:00",
+    "open": 214.75,
+    "high": 214.86,
+    "low": 213.96,
+    "close": 214,
+    "volume": 1146074,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 7,
+    "timestamp": "2025-07-21 10:00:00",
+    "open": 214.01,
+    "high": 214.65,
+    "low": 214.01,
+    "close": 214.26,
+    "volume": 1002638,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 8,
+    "timestamp": "2025-07-21 10:05:00",
+    "open": 214.26,
+    "high": 214.49,
+    "low": 214.01,
+    "close": 214.2,
+    "volume": 778772,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 9,
+    "timestamp": "2025-07-21 10:10:00",
+    "open": 214.07,
+    "high": 214.76,
+    "low": 214.04,
+    "close": 214.74,
+    "volume": 796569,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 10,
+    "timestamp": "2025-07-21 10:15:00",
+    "open": 214.71,
+    "high": 214.79,
+    "low": 214.13,
+    "close": 214.65,
+    "volume": 807019,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 11,
+    "timestamp": "2025-07-21 10:20:00",
+    "open": 214.64,
+    "high": 215.19,
+    "low": 214.55,
+    "close": 214.64,
+    "volume": 1104266,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 12,
+    "timestamp": "2025-07-21 10:25:00",
+    "open": 214.63,
+    "high": 214.76,
+    "low": 214.38,
+    "close": 214.65,
+    "volume": 656149,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 13,
+    "timestamp": "2025-07-21 10:30:00",
+    "open": 214.64,
+    "high": 214.7,
+    "low": 214.18,
+    "close": 214.66,
+    "volume": 924630,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 14,
+    "timestamp": "2025-07-21 10:35:00",
+    "open": 214.67,
+    "high": 214.71,
+    "low": 214,
+    "close": 214.05,
+    "volume": 631392,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 15,
+    "timestamp": "2025-07-21 10:40:00",
+    "open": 214.05,
+    "high": 214.05,
+    "low": 213.57,
+    "close": 213.8,
+    "volume": 859231,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 16,
+    "timestamp": "2025-07-21 10:45:00",
+    "open": 213.79,
+    "high": 213.82,
+    "low": 213.48,
+    "close": 213.51,
+    "volume": 581213,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 17,
+    "timestamp": "2025-07-21 10:50:00",
+    "open": 213.51,
+    "high": 213.87,
+    "low": 213.29,
+    "close": 213.37,
+    "volume": 697934,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 18,
+    "timestamp": "2025-07-21 10:55:00",
+    "open": 213.36,
+    "high": 213.73,
+    "low": 213.31,
+    "close": 213.41,
+    "volume": 649660,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 19,
+    "timestamp": "2025-07-21 11:00:00",
+    "open": 213.41,
+    "high": 213.41,
+    "low": 213.05,
+    "close": 213.14,
+    "volume": 586918,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 20,
+    "timestamp": "2025-07-21 11:05:00",
+    "open": 213.11,
+    "high": 213.23,
+    "low": 212.87,
+    "close": 213.14,
+    "volume": 740791,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 21,
+    "timestamp": "2025-07-21 11:10:00",
+    "open": 213.14,
+    "high": 213.3,
+    "low": 213,
+    "close": 213.14,
+    "volume": 473582,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  },
+  {
+    "id": 22,
+    "timestamp": "2025-07-21 11:15:00",
+    "open": 213.12,
+    "high": 213.48,
+    "low": 213.11,
+    "close": 213.38,
+    "volume": 429293,
+    "created_at": "2025-09-18T08:29:26.688307-04:00"
+  }
+]
 }

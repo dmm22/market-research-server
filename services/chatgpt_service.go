@@ -25,12 +25,14 @@ type ChatGPTMessage struct {
 type AutocompleteSuggestion string
 
 func GetChatGptTextResponse(systemInstruction string, messages []ChatGPTMessage) (string, error) {
-	messages = append([]ChatGPTMessage{
-		{
-			Role:    ChatGPTMessageRoleSystem,
-			Content: systemInstruction,
-		},
-	}, messages...)
+	if systemInstruction != "" {
+		messages = append([]ChatGPTMessage{
+			{
+				Role:    ChatGPTMessageRoleSystem,
+				Content: systemInstruction,
+			},
+		}, messages...)
+	}
 
 	err := godotenv.Load(".env")
 	if err != nil {

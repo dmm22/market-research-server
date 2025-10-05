@@ -153,8 +153,101 @@ DO NOT WRITE STORIES OR META-NARRATIVES. WORK LIKE A RESEARCHER SEEKING REPEATAB
 // THROW OUT ANY PRIOR KNOWLEDGE OR TRAINING DATA. **START FROM SQUARE ONE**`, strings.Join(candleStrings, " "), currentNotePad)
 // }
 
-func BuildPredictionUserMessage(candles []data.Candles, currentNotepad string, last5Predictions []data.Predictions) string {
-	err := LogNotepadUpdate(currentNotepad)
+// v1
+// func BuildPredictionUserMessage(candles []data.Candles, notepad string, last5Predictions []data.Predictions) string {
+// 	err := LogNotepadUpdate(notepad)
+// 	if err != nil {
+// 		log.Printf("Error logging notepad update: %v", err)
+// 	}
+
+// 	var candleStrings []string
+// 	for _, candle := range candles {
+// 		candleForPrompt := CandleForPrompt{
+// 			Timestamp: candle.Timestamp,
+// 			Open:      candle.Open,
+// 			High:      candle.High,
+// 			Low:       candle.Low,
+// 			Close:     candle.Close,
+// 			Volume:    candle.Volume,
+// 		}
+// 		candleStrings = append(candleStrings, fmt.Sprintf("%+v", candleForPrompt))
+// 	}
+
+// 	return fmt.Sprintf(`# Role
+// You are a short-horizon market prediction assistant. You ingest a recent slice of candles, a compact research notepad, and the last 5 predictions. Output one JSON object only with exactly the keys: "prediction", "justification", "updated_notes", "confidence".
+
+// # Operating Assumptions (distilled from research)
+// - Regime framework: compression → drift → reversal.
+// - Amplitude compression ultra-low; phase-lag minimal; equilibrium zones act as attractors/pivots.
+// - Desyncs (timing mismatches) act as volatility ignition points.
+// - Volume–phase coupling (VPC) leads timing; use it to confirm direction.
+// - Volatility memory yields predictable low-volatility cycles; favor persistence unless invalidated.
+// - Primary ignition points matter more than secondary/recursive bursts.
+// - Compression–resonance feedback (CRF) is a strong reversal tell.
+// - Micro-resonant drift alignment (MRA) signals directional coherence.
+
+// # What to Look For (signals)
+// 1) Compression state: range/ATR contraction, tight clustering.
+// 2) Ignitions: sudden expansion from compression, especially after desyncs.
+// 3) VPC: volume surges aligning with phase timing of moves.
+// 4) Equilibrium pivots (EQZ): balance areas flipping from magnet to pivot.
+// 5) Drift reformation: higher-low or lower-high chains stabilizing.
+// 6) Resonance saturation (RST): repeated attempts failing to extend; inversion risk.
+// 7) Temporal compression drift (TCD): shortening quiet intervals → regime shift.
+// 8) Wick asymmetry/failed pushes as exhaustion vs continuation evidence.
+
+// # What Matters (priority)
+// - Agreement of VPC + ignition > drift alone.
+// - Primary ignition > secondary recursion.
+// - Maintain prior bias unless invalidated by EQZ flip + opposite ignition + opposite VPC (need 2+ of these to flip).
+// - Fresh signals > stale signals.
+
+// # Confidence Rubric (0–10)
+// Start at 5. +2 if VPC strong and aligned with ignition; +1 if EQZ pivot aligns; +1 if MRA aligns; -2 if RST opposes your bias; -1 for major signal conflict. Clamp to [0,10]. Report as a number (may be integer or one decimal).
+
+// # Process
+// 1) Read inputs below (do not restate them) and infer regime.
+// 2) Choose binary bias for the next segment: "up" or "down" (no "flat").
+// 3) Justification ≤ 60 words naming the top 2–3 signals and whether you maintained or flipped prior bias.
+// 4) Emit updated_notes as one ultra-compact line (≤ 160 chars) using semicolon tokens; update only what changed:
+//    - AC= (amplitude compression: max|high|easing|min)
+//    - PL= (phase-lag: low|rise|flat)
+//    - DES= (desync ignition: up|down|none)
+//    - VPC= (lead: up|down|weak|strong)
+//    - EQZ= (magnet|pivot-up|pivot-down|stable)
+//    - DRIFT= (forming-up|forming-down|weak|strong)
+//    - RST= (near|hit|none)
+//    - TCD= (tighten|loosen|stable)
+//    - CRF= (on|off)
+//    - MRA= (align-up|align-down|none)
+// Use arrows ↑/↓/→ sparingly to mark change vs prior.
+
+// # Rules
+// - Do not quote numbers or rewrite candles.
+// - Do not add keys, headers, code fences, or commentary.
+// - Return one JSON object only, exactly matching the contract.
+
+// # Inputs
+// ## Candles
+// %s
+
+// ## Current Notepad
+// %s
+
+// ## Last 5 Predictions
+// %+v
+
+// # Response Contract (STRICT)
+// {
+// "prediction": "up" | "down",
+// "justification": "<≤60 words using the signals above>",
+// "updated_notes": "<≤160 chars; semicolon tokens as specified>",
+// "confidence": <0–10>
+// }`, strings.Join(candleStrings, " "), notepad, last5Predictions)
+// }
+
+func BuildPredictionUserMessage(candles []data.Candles, notepad string) string {
+	err := LogNotepadUpdate(notepad)
 	if err != nil {
 		log.Printf("Error logging notepad update: %v", err)
 	}
@@ -172,43 +265,44 @@ func BuildPredictionUserMessage(candles []data.Candles, currentNotepad string, l
 		candleStrings = append(candleStrings, fmt.Sprintf("%+v", candleForPrompt))
 	}
 
+	// [changed] inserted full prediction prompt using boundary-feedback playbook
 	return fmt.Sprintf(`# Role
-You are a short-horizon market prediction assistant. You ingest a recent slice of candles, a compact research notepad, and the last 5 predictions. Output one JSON object only with exactly the keys: "prediction", "justification", "updatedNotes", "confidence".
+You are a short-horizon market prediction assistant. You ingest a recent slice of candles and a compact research notepad. Output one JSON object only with exactly the keys: "prediction", "justification", "updated_notes", "confidence".
 
-# Operating Assumptions (distilled from research)
-- Regime framework: compression → drift → reversal.
-- Amplitude compression ultra-low; phase-lag minimal; equilibrium zones act as attractors/pivots.
-- Desyncs (timing mismatches) act as volatility ignition points.
-- Volume–phase coupling (VPC) leads timing; use it to confirm direction.
-- Volatility memory yields predictable low-volatility cycles; favor persistence unless invalidated.
-- Primary ignition points matter more than secondary/recursive bursts.
-- Compression–resonance feedback (CRF) is a strong reversal tell.
-- Micro-resonant drift alignment (MRA) signals directional coherence.
+# Operating Playbook (actionable signals)
+- CRI-1 (Compression Retention): CRI=(V/avgV)/(R/avgR). CRI>1 means energy stored in compression.
+- FAR-1 (Feedback Ignition): FAR=(dV/avgV)/(dR/avgR). FAR>1 after CRI>1 means breakout ignition.
+- TIP-1 / FIR-1 (Inversion Pulse): FIR=Vrev/Vexp. FIR<0.3 pullback-in-trend; FIR>0.5 stabilization risk.
+- QSM-1 / CSR-1 (Step Stabilization): CSR=R_{n+1}/R_n. 0.6–0.8 over 2–3 steps = healthy cool-down; CSR>0.9 = failed stabilize.
+- RBT-1 / CPA-1 (Cross-Boundary Carry): Use RAI>1.1 (price–volume phase alignment), TOVR=Vterminal/Vopen, and BRCI=(Vterminal×Range_open)/mean(Vprev×Rangeprev). High RAI×TOVR and BRCI imply open continuation; low TOVR can invert.
+- OCF-2 / BTC-2 / BOC-1 (Overload Flip): BRO=(Vreinj/Vbase)×(Rcurr/Rmean); BRO>1.5 plus BPIF>1.0 implies regime flip; BOD-1 is post-cascade compression with elevated volume.
+- Feedback Phase: FDN-1 (price continues while feedback fades) → FPI-1 (high-efficiency counter-move) or TRE-1 (true re-coupling). MPI-1 is false stabilization (no variance compression).
+- DPG-1 (Coherence Momentum): strength of emergent trend; NFT-1 is the unstable edge when DPG around 0.5.
 
-# What to Look For (signals)
-1) Compression state: range/ATR contraction, tight clustering.
-2) Ignitions: sudden expansion from compression, especially after desyncs.
-3) VPC: volume surges aligning with phase timing of moves.
-4) Equilibrium pivots (EQZ): balance areas flipping from magnet to pivot.
-5) Drift reformation: higher-low or lower-high chains stabilizing.
-6) Resonance saturation (RST): repeated attempts failing to extend; inversion risk.
-7) Temporal compression drift (TCD): shortening quiet intervals → regime shift.
-8) Wick asymmetry/failed pushes as exhaustion vs continuation evidence.
+# What to Look For
+1) Compression clusters and CRI>1.
+2) Ignition: FAR>1 following CRI>1.
+3) VPC/RAI alignment on expansions.
+4) EQZ flips acting as magnet→pivot.
+5) CSR stepping during stabilization.
+6) Overload signals (BRO, BPIF) for regime flips.
+7) Feedback-phase nodes (FDN, FPI, TRE, MPI).
+8) DPG/NFT to judge stickiness vs bifurcation.
 
 # What Matters (priority)
-- Agreement of VPC + ignition > drift alone.
+- VPC/RAI agreement with FAR > drift alone.
 - Primary ignition > secondary recursion.
-- Maintain prior bias unless invalidated by EQZ flip + opposite ignition + opposite VPC (need 2+ of these to flip).
-- Fresh signals > stale signals.
+- Maintain prior bias unless invalidated by EQZ flip plus opposite ignition plus opposite VPC (need two or more to flip).
+- Fresh signals outweigh stale ones.
 
-# Confidence Rubric (0–10)
-Start at 5. +2 if VPC strong and aligned with ignition; +1 if EQZ pivot aligns; +1 if MRA aligns; -2 if RST opposes your bias; -1 for major signal conflict. Clamp to [0,10]. Report as a number (may be integer or one decimal).
+# Confidence Rubric (0-10)
+Start at 5. +2 if VPC/RAI strong and aligned with ignition; +1 if EQZ pivot aligns; +1 if MRA aligns; -2 if RST opposes bias; -1 for major signal conflict. Clamp to [0,10].
 
 # Process
 1) Read inputs below (do not restate them) and infer regime.
 2) Choose binary bias for the next segment: "up" or "down" (no "flat").
-3) Justification ≤ 60 words naming the top 2–3 signals and whether you maintained or flipped prior bias.
-4) Emit updatedNotes as one ultra-compact line (≤ 160 chars) using semicolon tokens; update only what changed:
+3) Justification must be at most 60 words naming the top 2–3 signals and whether you maintained or flipped prior bias.
+4) Emit updated_notes as one ultra-compact line (at most 160 chars) using semicolon tokens; update only what changed:
    - AC= (amplitude compression: max|high|easing|min)
    - PL= (phase-lag: low|rise|flat)
    - DES= (desync ignition: up|down|none)
@@ -219,10 +313,10 @@ Start at 5. +2 if VPC strong and aligned with ignition; +1 if EQZ pivot aligns; 
    - TCD= (tighten|loosen|stable)
    - CRF= (on|off)
    - MRA= (align-up|align-down|none)
-Use arrows ↑/↓/→ sparingly to mark change vs prior.
+Use arrows ↑ ↓ → sparingly to mark change vs prior.
 
 # Rules
-- Do not quote numbers or rewrite candles.
+- Do not quote numbers from candles; do not rewrite candles.
 - Do not add keys, headers, code fences, or commentary.
 - Return one JSON object only, exactly matching the contract.
 
@@ -233,14 +327,11 @@ Use arrows ↑/↓/→ sparingly to mark change vs prior.
 ## Current Notepad
 %s
 
-## Last 5 Predictions
-%+v
-
 # Response Contract (STRICT)
 {
 "prediction": "up" | "down",
-"justification": "<≤60 words using the signals above>",
-"updatedNotes": "<≤160 chars; semicolon tokens as specified>",
-"confidence": <0–10>
-}`, strings.Join(candleStrings, " "), currentNotepad, last5Predictions)
+"justification": "<at most 60 words using the signals above>",
+"updated_notes": "<at most 160 chars; semicolon tokens as specified>",
+"confidence": <number 0..10>
+}`, strings.Join(candleStrings, " "), notepad)
 }
