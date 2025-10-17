@@ -46,3 +46,11 @@ type Notes struct {
 	CreatedAt        time.Time       `json:"created_at"`
 	UpdatedAt        time.Time       `json:"updated_at"`
 }
+
+// we let the llm create categories. we include all categories when we inject it into the main promp so the llm knows what tools it can use
+type Memory struct {
+	ID           uint   `gorm:"primaryKey;column:id" json:"id"`
+	OriginalNote string `json:"original_note"`
+	UpdatedNote  string `json:"updated_note"`
+	LlmLabel     string `json:"llm_label"`
+}

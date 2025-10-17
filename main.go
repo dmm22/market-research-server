@@ -4,7 +4,10 @@ import (
 	"log"
 	"net/http"
 
+	// TODO: enable swagger docs after running `swag init` and adding github.com/swaggo/http-swagger
+
 	"github.com/dmm22/market-research-server/data"
+	"github.com/dmm22/market-research-server/handlers"
 	"github.com/dmm22/market-research-server/routes"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/cors"
@@ -41,6 +44,11 @@ func main() {
 		})
 	})
 
-	log.Println("Server starting on localhost:5000")
-	log.Fatal(http.ListenAndServe(":5000", router))
+	// LLM endpoint
+	router.Post("/api/llm", handlers.HandleLlmRequest)
+
+	// Swagger UI will be mounted here once docs are generated
+	log.Println("Server starting on :5000")
+	http.ListenAndServe(":5000", router)
+
 }

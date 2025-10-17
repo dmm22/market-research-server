@@ -295,3 +295,16 @@ Content-Type: application/json
   }
 ]
 }
+
+### Get LLM response
+POST http://localhost:5000/api/llm
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "This is a test note about market analysis"
+    }
+  ]
+}
