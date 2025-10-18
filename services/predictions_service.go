@@ -13,8 +13,6 @@ func CreatePrediction(prediction data.Predictions) error {
 		return fmt.Errorf("error creating embedding: %w", err)
 	}
 
-	fmt.Println("embeddedJustification", embeddedJustification)
-
 	prediction.EmbeddedJustification = embeddedJustification
 	err = data.DB.Create(&prediction).Error
 	if err != nil {

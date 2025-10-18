@@ -44,8 +44,6 @@ func GetChatGptTextResponse(messages []ChatGPTMessage) (string, error) {
 		"top_p":       0.01,
 	}
 
-	fmt.Println("bodyStruct", bodyStruct)
-
 	bodyBytes, err := json.Marshal(bodyStruct)
 	if err != nil {
 		log.Printf("Error marshaling request body: %v", err)

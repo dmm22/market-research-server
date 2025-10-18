@@ -37,9 +37,9 @@ func main() {
 			routes.CreatePrediction(r)
 			routes.SearchPredictions(r)
 		})
-		subRouter.Route("/agent", func(r chi.Router) {
-			log.Println("Registering agent route")
-			routes.GetAgentResponse(r)
+		subRouter.Route("/llm", func(r chi.Router) {
+			log.Println("Registering llm route")
+			routes.GetLlmResponse(r)
 		})
 	})
 

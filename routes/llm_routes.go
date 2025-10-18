@@ -2,7 +2,6 @@ package routes
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 
 	"github.com/dmm22/market-research-server/services"
@@ -13,12 +12,11 @@ type AgentRequest struct {
 	Messages []services.ChatGPTMessage `json:"messages"`
 }
 
-func GetAgentResponse(r chi.Router) {
-	r.Post("/", GetAgentResponseHandler)
+func GetLlmResponse(r chi.Router) {
+	r.Post("/", GetLlmResponseHandler)
 }
 
-func GetAgentResponseHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println("GetAgentResponseHandler")
+func GetLlmResponseHandler(w http.ResponseWriter, r *http.Request) {
 	var request AgentRequest
 	err := json.NewDecoder(r.Body).Decode(&request)
 	if err != nil {
