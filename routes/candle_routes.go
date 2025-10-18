@@ -3,30 +3,35 @@ package routes
 import (
 	"encoding/json"
 	"net/http"
+	"strconv"
 
 	"github.com/dmm22/market-research-server/services"
 	"github.com/go-chi/chi/v5"
 )
-
-type GetCandlesBetweenParams struct {
-	Start int `json:"start"`
-	End   int `json:"end"`
-}
 
 func GetCandleRange(r chi.Router) {
 	r.Get("/", GetCandlesBetweenIndexesHandler)
 }
 
 func GetCandlesBetweenIndexesHandler(w http.ResponseWriter, r *http.Request) {
-	var request GetCandlesBetweenParams
-	err := json.NewDecoder(r.Body).Decode(&request)
+	startStr := r.URL.Query().Get("start")
+	endStr := r.URL.Query().Get("end")
+
+	start, err := strconv.Atoi(startStr)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte("Invalid request body"))
 		return
 	}
 
-	candles, err := services.GetCandleRange(request.Start, request.End)
+	end, err := strconv.Atoi(endStr)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Invalid request body"))
+		return
+	}
+
+	candles, err := services.GetCandleRange(start, end)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		w.Write([]byte("Error getting candles: " + err.Error()))

@@ -27,10 +27,12 @@ func main() {
 			routes.GetCandleRange(r)
 		})
 		subRouter.Route("/notepads", func(r chi.Router) {
-			routes.GetCandleRange(r)
+			routes.CreateOrUpdateNotepad(r)
+			routes.SearchNotepads(r)
 		})
 		subRouter.Route("/predictions", func(r chi.Router) {
-			routes.GetCandleRange(r)
+			routes.CreatePrediction(r)
+			routes.SearchPredictions(r)
 		})
 	})
 

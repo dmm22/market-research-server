@@ -35,9 +35,9 @@ type Predictions struct {
 	Prediction            Prediction       `json:"prediction"`
 	ID                    uint             `json:"-"`
 	Justification         string           `json:"justification"`
-	EmbeddedJustification pgvector.Vector  `json:"-"`
-	CandleIndexStart      int              `json:"-"`
-	CandleIndexEnd        int              `json:"-"`
+	EmbeddedJustification pgvector.Vector  `gorm:"type:vector(3072)" json:"-"`
+	CandleIndexStart      int              `json:"start"`
+	CandleIndexEnd        int              `json:"end"`
 	PredictionResult      PredictionResult `json:"prediction_result"`
 	Confidence            float64          `gorm:"check:confidence >= 0 AND confidence <= 10" json:"confidence"`
 	CreatedAt             time.Time        `json:"-"`
@@ -48,9 +48,9 @@ type Notepads struct {
 	ID               uint            `gorm:"primaryKey;column:id" json:"id"`
 	Label            string          `json:"label"`
 	Content          string          `json:"content"`
-	EmbeddedContent  pgvector.Vector `json:"-"`
-	CandleIndexStart int             `json:"-"`
-	CandleIndexEnd   int             `json:"-"`
+	EmbeddedContent  pgvector.Vector `gorm:"type:vector(3072)" json:"-"`
+	CandleIndexStart int             `json:"start"`
+	CandleIndexEnd   int             `json:"end"`
 	CreatedAt        time.Time       `json:"-"`
 	UpdatedAt        time.Time       `json:"-"`
 }
