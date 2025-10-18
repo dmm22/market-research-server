@@ -24,16 +24,7 @@ type ChatGPTMessage struct {
 
 type AutocompleteSuggestion string
 
-func GetChatGptTextResponse(systemInstruction string, messages []ChatGPTMessage) (string, error) {
-	if systemInstruction != "" {
-		messages = append([]ChatGPTMessage{
-			{
-				Role:    ChatGPTMessageRoleSystem,
-				Content: systemInstruction,
-			},
-		}, messages...)
-	}
-
+func GetChatGptTextResponse(messages []ChatGPTMessage) (string, error) {
 	err := godotenv.Load(".env")
 	if err != nil {
 		log.Printf("Warning: Error loading .env file: %v", err)
@@ -52,6 +43,8 @@ func GetChatGptTextResponse(systemInstruction string, messages []ChatGPTMessage)
 		"temperature": 0,
 		"top_p":       0.01,
 	}
+
+	fmt.Println("bodyStruct", bodyStruct)
 
 	bodyBytes, err := json.Marshal(bodyStruct)
 	if err != nil {

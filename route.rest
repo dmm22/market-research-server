@@ -1,3 +1,24 @@
+### Get LLM Response
+POST http://localhost:5000/api/agent
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Let me check the previous predictions"
+    },
+    {
+      "role": "assistant",
+      "content": "Now let me check the previous long term notes"
+    },
+    {
+      "role": "user",
+      "content": "This is your current context window: {...}"
+    }
+  ]
+}
+
 ### Get candles between indexes
 GET http://localhost:5000/api/candles?start=1&end=30
 Content-Type: application/json
