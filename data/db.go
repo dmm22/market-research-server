@@ -28,7 +28,7 @@ func InitDB() {
 		log.Fatal("Failed to connect to database:", err)
 	}
 
-	err = DB.AutoMigrate(&Candles{}, &Predictions{}, &Notes{})
+	err = DB.AutoMigrate(&Candles{}, &Predictions{}, &Notepads{})
 	if err != nil {
 		log.Fatal("Failed to migrate database:", err)
 	}

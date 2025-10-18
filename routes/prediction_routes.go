@@ -2,8 +2,8 @@ package routes
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/dmm22/market-research-server/data"
 	"github.com/dmm22/market-research-server/services"
@@ -14,17 +14,16 @@ func CreatePrediction(r chi.Router) {
 	r.Post("/", CreatePredictionHandler)
 }
 
-func QueryPredictions(r chi.Router) {
-	r.Get("/", QueryPredictionsHandler)
+func SearchPredictions(r chi.Router) {
+	r.Get("/", SearchPredictionsHandler)
 }
 
 func CreatePredictionHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println("Creating prediction")
 	var prediction data.Predictions
 	err := json.NewDecoder(r.Body).Decode(&prediction)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte("Invalid JSON"))
+		w.Write([]byte("Invalid request body"))
 		return
 	}
 
@@ -35,29 +34,33 @@ func CreatePredictionHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(prediction)
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("Prediction created successfully"))
 }
 
-func QueryPredictionsHandler(w http.ResponseWriter, r *http.Request) {
+func SearchPredictionsHandler(w http.ResponseWriter, r *http.Request) {
 	query := r.URL.Query().Get("query")
-	if query == "" {
-		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte("Missing query parameter"))
-		return
+	limitStr := r.URL.Query().Get("limit")
+
+	limit := 10
+	if limitStr != "" {
+		parsedLimit, err := strconv.Atoi(limitStr)
+		if err == nil {
+			limit = parsedLimit
+		}
 	}
 
-	embedding, err := services.CreateEmbedding(query)
+	queryEmbedding, err := services.CreateEmbedding(query)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		w.Write([]byte("Error creating embedding: " + err.Error()))
 		return
 	}
 
-	predictions, err := services.QueryPredictions(embedding, 10)
+	predictions, err := services.QueryPredictions(queryEmbedding, limit)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte("Error querying predictions: " + err.Error()))
+		w.Write([]byte("Error searching predictions: " + err.Error()))
 		return
 	}
 
