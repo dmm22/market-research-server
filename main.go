@@ -33,6 +33,9 @@ func main() {
 			routes.CreateOrUpdateNotepad(r)
 			routes.SearchNotepads(r)
 		})
+		subRouter.Route("/labels", func(r chi.Router) {
+			routes.GetLabels(r)
+		})
 		subRouter.Route("/predictions", func(r chi.Router) {
 			routes.CreatePrediction(r)
 			routes.SearchPredictions(r)

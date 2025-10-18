@@ -16,8 +16,8 @@ const (
 type PredictionResult string
 
 const (
-	Correct   Prediction = "correct"
-	Incorrect Prediction = "incorrect"
+	Correct   PredictionResult = "correct"
+	Incorrect PredictionResult = "incorrect"
 )
 
 type Candles struct {
@@ -33,7 +33,7 @@ type Candles struct {
 
 type Predictions struct {
 	Prediction            Prediction       `json:"prediction"`
-	ID                    uint             `json:"-"`
+	ID                    uint             `json:"id"`
 	Justification         string           `json:"justification"`
 	EmbeddedJustification pgvector.Vector  `gorm:"type:vector(3072)" json:"-"`
 	CandleIndexStart      int              `json:"start"`

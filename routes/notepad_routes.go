@@ -18,6 +18,10 @@ func SearchNotepads(r chi.Router) {
 	r.Get("/", SearchNotepadsHandler)
 }
 
+func GetLabels(r chi.Router) {
+	r.Get("/", GetLabelsHandler)
+}
+
 func CreateOrUpdateNotepadHandler(w http.ResponseWriter, r *http.Request) {
 	var notepad data.Notepads
 	err := json.NewDecoder(r.Body).Decode(&notepad)
@@ -67,4 +71,16 @@ func SearchNotepadsHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(notepads)
+}
+
+func GetLabelsHandler(w http.ResponseWriter, r *http.Request) {
+	labels, err := services.GetAllLabels()
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Error getting labels: " + err.Error()))
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(labels)
 }

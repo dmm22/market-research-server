@@ -56,3 +56,12 @@ func SearchNotepads(label string, queryEmbedding pgvector.Vector, limit int) (re
 
 	return results, nil
 }
+
+func GetAllLabels() ([]string, error) {
+	var labels []string
+	err := data.DB.Model(&data.Notepads{}).Distinct("label").Pluck("label", &labels).Error
+	if err != nil {
+		return nil, fmt.Errorf("error getting labels: %w", err)
+	}
+	return labels, nil
+}
