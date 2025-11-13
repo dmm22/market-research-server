@@ -8,25 +8,25 @@ import (
 	"gorm.io/gorm"
 )
 
-func CreatePrediction(prediction data.Predictions) error {
+func CreatePrediction(prediction data.Predictions) (data.PredictionResult, error) {
 	embeddedJustification, err := CreateEmbedding(prediction.Justification)
 	if err != nil {
-		return fmt.Errorf("error creating embedding: %w", err)
+		return "", fmt.Errorf("error creating embedding: %w", err)
 	}
 
 	prediction.EmbeddedJustification = embeddedJustification
 
 	result, err := CalculatePredictionResult(prediction.Prediction, prediction.CandleIndexEnd)
 	if err != nil {
-		return fmt.Errorf("error calculating prediction result: %w", err)
+		return "", fmt.Errorf("error calculating prediction result: %w", err)
 	}
 	prediction.PredictionResult = result
 
 	err = data.DB.Create(&prediction).Error
 	if err != nil {
-		return err
+		return "", err
 	}
-	return nil
+	return result, nil
 }
 
 func CalculatePredictionResult(prediction data.Prediction, candleIndexEnd int) (data.PredictionResult, error) {

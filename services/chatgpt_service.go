@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 
+	"github.com/dmm22/market-research-server/utils"
 	"github.com/joho/godotenv"
 )
 
@@ -29,6 +30,10 @@ func GetChatGptTextResponse(messages []ChatGPTMessage) (string, error) {
 	if err != nil {
 		log.Printf("Warning: Error loading .env file: %v", err)
 	}
+
+	messagesJson, _ := json.MarshalIndent(messages, "", "  ")
+	logMessage := fmt.Sprintf("=== CHATGPT REQUEST ===\nMessages (%d):\n%s\n======================", len(messages), string(messagesJson))
+	utils.Log(utils.LogLevelInfo, logMessage)
 
 	API_KEY := os.Getenv("OPENAI_API_KEY")
 
